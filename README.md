@@ -69,3 +69,31 @@ git push -u origin main
 ```
 
 Use SSH instead of HTTPS if you prefer: `git@github.com:<YOUR_USER>/<YOUR_REPO>.git`
+User Input (Topic)
+       │
+       ▼
+┌──────────────────┐
+│   ReAct Agent    │
+│  (AgentExecutor) │
+│                  │
+│  Thought → Act   │
+│  → Observe →     │
+│  Repeat          │
+└──────┬───────────┘
+       │
+       ├──── Tavily Search (Web)
+       │
+       ├──── Wikipedia (Knowledge)
+       │
+       ▼
+┌──────────────────┐
+│  ChatGroq LLM    │
+│ (llama3-70b-8192)│
+└──────┬───────────┘
+       │
+       ▼
+  Structured Report
+  (Display + Save)
+
+  AUTHOR
+  Aayush Nangia
