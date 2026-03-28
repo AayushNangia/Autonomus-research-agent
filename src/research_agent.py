@@ -63,7 +63,7 @@ Be accurate; if tools return little data, say so and still structure the report 
 
 
 def _get_llm() -> BaseChatModel:
-    """OpenAI (default) or Anthropic via LLM_PROVIDER=anthropic."""
+    """OpenAI (default), Anthropic, xAI, or Together AI via LLM_PROVIDER."""
     provider = os.getenv("LLM_PROVIDER", "openai").strip().lower()
     if provider == "anthropic":
         from langchain_anthropic import ChatAnthropic
@@ -76,10 +76,28 @@ def _get_llm() -> BaseChatModel:
             )
         model = os.getenv("ANTHROPIC_MODEL", "claude-3-5-haiku-20241022")
         return ChatAnthropic(model=model, temperature=0.2, api_key=key)
+    elif provider == "xai":
+        key = os.getenv("XAI_API_KEY")
+        if not key:
+            raise RuntimeError(
+                "LLM_PROVIDER=xai but XAI_API_KEY is not set. "
+                "Copy .env.example to .env and add your key."
+            )
+        model = os.getenv("XAI_MODEL", "grok-beta")
+        return ChatOpenAI(model=model, base_url="https://api.x.ai/v1", api_key=key, temperature=0.2)
+    elif provider == "together":
+        key = os.getenv("TOGETHER_API_KEY")
+        if not key:
+            raise RuntimeError(
+                "LLM_PROVIDER=together but TOGETHER_API_KEY is not set. "
+                "Copy .env.example to .env and add your key."
+            )
+        model = os.getenv("TOGETHER_MODEL", "grok-1")
+        return ChatOpenAI(model=model, base_url="https://api.together.xyz/v1", api_key=key, temperature=0.2)
     api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
         raise RuntimeError(
-            "OPENAI_API_KEY is not set (or use LLM_PROVIDER=anthropic). "
+            "OPENAI_API_KEY is not set (or use LLM_PROVIDER=anthropic, xai, or together). "
             "Copy .env.example to .env and add your key."
         )
     model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")

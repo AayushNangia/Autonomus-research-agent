@@ -5,7 +5,7 @@ An assignment implementation: a **tool-using research agent** that searches the 
 ## Features
 
 - **LangChain** orchestration with **`create_agent`** (tool-calling loop, ReAct-style reasoning)
-- **LLM:** OpenAI (default) or Anthropic Claude (optional)
+- **LLM:** OpenAI (default), Anthropic Claude, xAI Grok, or Together AI (optional)
 - **Tools (≥2):**
   - `web_search` — DuckDuckGo web search
   - `wikipedia` — Wikipedia summaries via `WikipediaAPIWrapper`
@@ -21,7 +21,7 @@ pip install -r requirements.txt
 copy .env.example .env           # Windows: add your API key in .env
 ```
 
-Set `OPENAI_API_KEY` in `.env`, or set `LLM_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`.
+Set `OPENAI_API_KEY` in `.env`, or set `LLM_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`, or `LLM_PROVIDER=xai` and `XAI_API_KEY`, or `LLM_PROVIDER=together` and `TOGETHER_API_KEY`.
 
 ## Run
 
@@ -52,7 +52,7 @@ python scripts/regenerate_samples.py
 | Requirement | How it is met |
 |-------------|----------------|
 | LangChain | `langchain`, `langchain-community`, `langchain-openai` |
-| LLM (OpenAI / Anthropic) | `ChatOpenAI` or `ChatAnthropic` via `LLM_PROVIDER` |
+| LLM (OpenAI / Anthropic) | `ChatOpenAI` or `ChatAnthropic`, plus xAI and Together AI support |
 | Web search tool | `DuckDuckGoSearchRun` |
 | Knowledge tool | `WikipediaQueryRun` |
 | Agent (ReAct or similar) | `langchain.agents.create_agent` — multi-step tool use |
