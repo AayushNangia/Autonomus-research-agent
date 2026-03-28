@@ -1,10 +1,17 @@
 """Run the agent on two topics and write sample_outputs (needs OPENAI_API_KEY or Anthropic in .env)."""
 
+from __future__ import annotations
+
+import sys
 from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
 
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(_ROOT / ".env")
 
 from src.research_agent import extract_report, run_research  # noqa: E402
 
@@ -18,8 +25,7 @@ SAMPLES = [
 
 
 def main() -> None:
-    root = Path(__file__).resolve().parents[1]
-    out_dir = root / "sample_outputs"
+    out_dir = _ROOT / "sample_outputs"
     out_dir.mkdir(exist_ok=True)
     for topic, name in SAMPLES:
         result = run_research(topic)

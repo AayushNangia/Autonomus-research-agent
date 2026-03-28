@@ -56,3 +56,16 @@ python scripts/regenerate_samples.py
 | Web search tool | `DuckDuckGoSearchRun` |
 | Knowledge tool | `WikipediaQueryRun` |
 | Agent (ReAct or similar) | `langchain.agents.create_agent` — multi-step tool use |
+
+## Push to GitHub
+
+1. Create a new empty repository on [GitHub](https://github.com/new) (no README/license if you already have them locally).
+2. In this project folder:
+
+```bash
+git remote add origin https://github.com/<YOUR_USER>/<YOUR_REPO>.git
+git branch -M main
+git push -u origin main
+```
+
+Use SSH instead of HTTPS if you prefer: `git@github.com:<YOUR_USER>/<YOUR_REPO>.git`
